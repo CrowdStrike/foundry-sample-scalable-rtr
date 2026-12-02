@@ -25,6 +25,10 @@ This app illustrates the following functionality amongst other components:
 * use of UI components and extensions
 * use of functions
 
+The UI page creates RTR jobs with a four-step wizard: details, query, target hosts, and schedule:
+
+[![The first step of the Create Job wizard, with fields for the job name, description, and people to notify](images/scalable-rtr-create-job.png)](images/scalable-rtr-create-job.png)
+
 ## Prerequisites
 
 * The Foundry CLI (instructions below).
