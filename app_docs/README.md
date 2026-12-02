@@ -1,11 +1,10 @@
 # Scalable RTR
 
-Scalable RTR checks whether files or registry keys exist on Windows hosts. You create a job that names what to look for and which hosts to check, and the app runs it with Real Time Response (RTR) through a Falcon Fusion workflow, once or on a schedule.
+Scalable RTR checks Windows hosts for files and registry keys. Each job lists what to look for and which hosts to check. The app runs the job through a Falcon Fusion workflow that uses Real Time Response (RTR), either once or on a schedule.
 
 ## What the app needs
 
-- Windows hosts with the Falcon sensor. Jobs run RTR commands, so the hosts need to be reachable by RTR.
-- Permission to install Falcon Foundry apps.
+The hosts need the Falcon sensor and must be reachable by RTR, because each job runs RTR commands on them. You also need permission to install Falcon Foundry apps.
 
 The app asks for these API scopes when you install it: Real time response (admin): write, Hosts: read and write, Host groups: read, Workflow: read and write, and User Management: read.
 
