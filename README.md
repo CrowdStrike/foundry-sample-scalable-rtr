@@ -135,7 +135,10 @@ You should be able to create a job and save it. After the job executes, you'll r
     * PowerShell
 * UI
     * HTML, CSS
-    * TypeScript, React
+    * TypeScript, React, React Router
+    * React Hook Form and Zod for the job wizard's forms and validation
+    * Shoelace web components, Tailwind CSS, and Framer Motion
+    * Vite for builds and Vitest for tests
 
 ### Directory structure
 
@@ -152,6 +155,23 @@ You should be able to create a job and save it. After the job executes, you'll r
     * `Check_if_files_or_registry_key_exist.yml`: Workflow to invoke the `check_file_or_registry_exist` RTR script against a collection of hosts. Results are written to LogScale.
     * `Check_if_Registry_key_Value_Exist.yml`: Workflow to invoke the `Check_Registry_Exist` RTR script against a collection of hosts. Results are written to LogScale.
     * `Notify_status.yml`: Workflow which notifies the `job_history` function to report results of the `Check_if_files_or_registry_key_exist` and `Check_if_Registry_key_Value_Exist.yml`.
+
+### Developing the UI page
+
+The UI page in `ui/pages/scalable-rtr-react` uses Yarn. Run these commands from that directory unless noted:
+
+```shell
+cd ui/pages/scalable-rtr-react
+yarn install
+```
+
+**Standalone mode.** Run `yarn vite` and open the URL Vite prints (usually http://localhost:5173). In this mode the Foundry Bridge is mocked: `falcon.connect()`, API calls, and functions return fake data, so you can work on the UI without deploying the app.
+
+**Developer mode in the Falcon console.** The console loads the page in an iframe, and in developer mode that iframe points at `http://localhost:25678`. Run `yarn dev` to build the page into `dist` and rebuild on every change, then run `foundry ui run` from the repo root to serve `dist` at that address. To use the mocked bridge inside the console, run `VITE_MOCK_BRIDGE_ENABLED=true yarn dev` instead.
+
+The built `dist` directory is committed, because Foundry deploys it as is. After changing anything in `src`, run `yarn build` and commit the updated `dist`. The build also writes a `stats.html` bundle size report (ignored by Git).
+
+Run the tests with `yarn test` and the linter with `yarn lint`.
 
 ## Foundry resources
 
